@@ -1,0 +1,25 @@
+VLSI DESIGN INTERNSHIP — TASK 01: VALIDATION LOG
+
+A. Python CSV validation (executed while preparing this corrected package)
+Command: python src/validate.py
+Observed output:
+PASS: 16/16 source records match Y = NOT reset AND enable AND input_a AND input_b.
+PASS: V01 normal valid input accepted; observed output_y=1.
+PASS: V02 missing input_a rejected.
+PASS: V03 non-binary input_a=2 rejected.
+Wrote outputs/truth_table.csv and outputs/validation-results.csv
+
+B. HDL simulation (student-provided terminal screenshot)
+Simulator reported by student: Icarus Verilog 12.0
+Compilation command shown:
+iverilog -g2012 -o sim.out src/digital_controller.v src/tb_digital_controller.v
+Simulation command shown:
+vvp sim.out
+Observed terminal message in the supplied screenshot:
+PASS: all 16 binary combinations matched the specified equation.
+src/tb_digital_controller.v:27: $finish called at 166000 (1ps)
+
+The screenshot is retained as evidence/verilog simulation pass.png. The HDL simulation result is attributed to the student's supplied screenshot; it was not rerun in this package-building environment.
+
+C. Scope note
+V01–V03 are executed by the Python data-validation script. V02 and V03 are CSV/data-integrity rejection tests, not 1-bit RTL simulation tests.

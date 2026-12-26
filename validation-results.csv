@@ -1,0 +1,4 @@
+test_id,test_case,inputs,expected,observed,pass_fail,evidence
+V01,Normal valid input,reset=0; enable=1; input_a=1; input_b=1,Accept; output_y=1,Accepted; observed output=1,PASS,Executed by src/validate.py; see evidence/validation-log.txt
+V02,Missing required input,reset=0; enable=1; input_a=; input_b=1,Reject record,Rejected missing input_a,PASS,Executed by src/validate.py; see evidence/validation-log.txt
+V03,Non-binary input,reset=0; enable=1; input_a=2; input_b=1,Reject record,Rejected non-binary input_a=2,PASS,Executed by src/validate.py; see evidence/validation-log.txt
